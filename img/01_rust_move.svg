@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" font-family="'Noto Sans JP','Yu Gothic UI',Meiryo,'Segoe UI',sans-serif">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="460" fill="#020617"/>
+  <rect width="880" height="460" fill="url(#grid)"/>
+
+  <text x="40" y="46" font-size="16" fill="#e2e8f0" font-weight="bold">Rust: let t = s; — move（所有権の移動）</text>
+  <text x="40" y="70" font-size="11" fill="#94a3b8">所有権が t へ移る。ヒープのデータは複製されない。</text>
+
+  <!-- center transformation arrow -->
+  <line x1="388" y1="240" x2="492" y2="240" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <text x="440" y="226" font-size="12" fill="#fbbf24" text-anchor="middle" font-family="Consolas,'Yu Gothic UI',monospace">let t = s;</text>
+
+  <!-- Panel A: 代入前 -->
+  <rect x="40" y="90" width="340" height="300" rx="12" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="60" y="116" font-size="12" fill="#94a3b8">代入前</text>
+
+  <line x1="195" y1="202" x2="241" y2="202" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="218" y="192" font-size="10" fill="#94a3b8" text-anchor="middle">所有</text>
+
+  <rect x="65" y="170" width="130" height="64" rx="6" fill="#0f172a"/>
+  <rect x="65" y="170" width="130" height="64" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="130" y="198" font-size="16" fill="#e2e8f0" font-weight="bold" text-anchor="middle">s</text>
+  <text x="130" y="218" font-size="10" fill="#94a3b8" text-anchor="middle">owner</text>
+
+  <rect x="245" y="170" width="120" height="64" rx="6" fill="#0f172a"/>
+  <rect x="245" y="170" width="120" height="64" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="305" y="198" font-size="14" fill="#e2e8f0" text-anchor="middle">ヒープ</text>
+  <text x="305" y="218" font-size="11" fill="#94a3b8" text-anchor="middle" font-family="Consolas,'Yu Gothic UI',monospace">'tokyo'</text>
+
+  <!-- Panel B: 代入後 -->
+  <rect x="500" y="90" width="340" height="300" rx="12" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="520" y="116" font-size="12" fill="#94a3b8">代入後</text>
+
+  <line x1="655" y1="182" x2="696" y2="182" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="675" y="172" font-size="10" fill="#94a3b8" text-anchor="middle">所有</text>
+
+  <rect x="525" y="150" width="130" height="64" rx="6" fill="#0f172a"/>
+  <rect x="525" y="150" width="130" height="64" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="590" y="178" font-size="16" fill="#e2e8f0" font-weight="bold" text-anchor="middle">t</text>
+  <text x="590" y="198" font-size="10" fill="#94a3b8" text-anchor="middle">新しい owner</text>
+
+  <rect x="700" y="150" width="125" height="64" rx="6" fill="#0f172a"/>
+  <rect x="700" y="150" width="125" height="64" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="762" y="178" font-size="14" fill="#e2e8f0" text-anchor="middle">ヒープ</text>
+  <text x="762" y="198" font-size="11" fill="#94a3b8" text-anchor="middle" font-family="Consolas,'Yu Gothic UI',monospace">'tokyo'</text>
+  <text x="762" y="234" font-size="10" fill="#a78bfa" text-anchor="middle">（中身は複製されない）</text>
+
+  <rect x="525" y="270" width="130" height="64" rx="6" fill="#0f172a"/>
+  <rect x="525" y="270" width="130" height="64" rx="6" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="590" y="298" font-size="16" fill="#e2e8f0" font-weight="bold" text-anchor="middle">s</text>
+  <text x="590" y="318" font-size="10" fill="#fb7185" text-anchor="middle">使えない</text>
+
+  <text x="672" y="292" font-size="10" fill="#fb7185">所有権は t へ移った</text>
+  <text x="672" y="308" font-size="10" fill="#fb7185" font-family="Consolas,'Yu Gothic UI',monospace">s を使用すると →</text>
+  <text x="672" y="324" font-size="10" fill="#fb7185" font-family="Consolas,'Yu Gothic UI',monospace">error[E0382]（コンパイル時拒否）</text>
+
+  <!-- legend -->
+  <rect x="50" y="418" width="16" height="16" rx="3" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="74" y="430" font-size="11" fill="#94a3b8">owner 変数</text>
+  <rect x="200" y="418" width="16" height="16" rx="3" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="224" y="430" font-size="11" fill="#94a3b8">ヒープデータ</text>
+  <rect x="350" y="418" width="16" height="16" rx="3" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="374" y="430" font-size="11" fill="#94a3b8">無効（move 後）</text>
+  <line x1="520" y1="426" x2="556" y2="426" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <text x="564" y="430" font-size="11" fill="#94a3b8">所有権の移動</text>
+</svg>

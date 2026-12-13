@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">
+  <rect width="880" height="560" fill="#020617"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="880" height="560" fill="url(#grid)"/>
+
+  <text x="440" y="34" text-anchor="middle" fill="#e2e8f0" font-size="19" font-weight="700">コピーと参照: オブジェクトは何個できる?</text>
+
+  <!-- ===== 左パネル: コピー ===== -->
+  <rect x="28" y="54" width="396" height="386" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="226" y="82" text-anchor="middle" fill="#94a3b8" font-size="15" font-weight="700">コピー — 独立したオブジェクトが 2 つ</text>
+
+  <!-- C++ コピー -->
+  <text x="48" y="112" fill="#cbd5e1" font-size="13" font-family="'SFMono-Regular',Consolas,monospace">std::string b = a;   // = でコピー</text>
+  <rect x="48" y="124" width="148" height="52" rx="8" fill="#082f3f" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="122" y="148" text-anchor="middle" fill="#67e8f9" font-size="14" font-weight="700" font-family="'SFMono-Regular',Consolas,monospace">a</text>
+  <text x="122" y="167" text-anchor="middle" fill="#67e8f9" font-size="12" font-family="'SFMono-Regular',Consolas,monospace">'tokyo'</text>
+  <rect x="224" y="124" width="148" height="52" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="298" y="148" text-anchor="middle" fill="#c4b5fd" font-size="14" font-weight="700" font-family="'SFMono-Regular',Consolas,monospace">b</text>
+  <text x="298" y="167" text-anchor="middle" fill="#c4b5fd" font-size="12" font-family="'SFMono-Regular',Consolas,monospace">'tokyo'</text>
+  <text x="48" y="200" fill="#64748b" font-size="12">b を変更しても a に影響しない — お互い独立</text>
+
+  <!-- Rust clone -->
+  <text x="48" y="240" fill="#cbd5e1" font-size="13" font-family="'SFMono-Regular',Consolas,monospace">let b = a.clone();   // 明示的コピー</text>
+  <rect x="48" y="252" width="148" height="52" rx="8" fill="#082f3f" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="122" y="276" text-anchor="middle" fill="#67e8f9" font-size="14" font-weight="700" font-family="'SFMono-Regular',Consolas,monospace">a</text>
+  <text x="122" y="295" text-anchor="middle" fill="#67e8f9" font-size="12" font-family="'SFMono-Regular',Consolas,monospace">'tokyo'</text>
+  <rect x="224" y="252" width="148" height="52" rx="8" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="298" y="276" text-anchor="middle" fill="#c4b5fd" font-size="14" font-weight="700" font-family="'SFMono-Regular',Consolas,monospace">b</text>
+  <text x="298" y="295" text-anchor="middle" fill="#c4b5fd" font-size="12" font-family="'SFMono-Regular',Consolas,monospace">'tokyo'</text>
+  <text x="48" y="328" fill="#64748b" font-size="12">clone は明示的 — 新しいコピーが作られる</text>
+  <text x="48" y="352" fill="#94a3b8" font-size="12">対比: clone せず値で渡すと move される (ch01)</text>
+
+  <!-- ===== 右パネル: 参照 ===== -->
+  <rect x="456" y="54" width="396" height="386" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="654" y="82" text-anchor="middle" fill="#94a3b8" font-size="15" font-weight="700">参照 — 1 個のオブジェクトに別名が向く</text>
+
+  <!-- C++ 参照 -->
+  <text x="476" y="112" fill="#cbd5e1" font-size="13" font-family="'SFMono-Regular',Consolas,monospace">std::string&amp; r = a;   // 参照 (別名)</text>
+  <rect x="496" y="126" width="56" height="28" rx="14" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="524" y="145" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700" font-family="'SFMono-Regular',Consolas,monospace">r</text>
+  <line x1="556" y1="140" x2="630" y2="140" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="636" y="114" width="148" height="52" rx="8" fill="#082f3f" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="710" y="138" text-anchor="middle" fill="#67e8f9" font-size="14" font-weight="700" font-family="'SFMono-Regular',Consolas,monospace">a</text>
+  <text x="710" y="157" text-anchor="middle" fill="#67e8f9" font-size="12" font-family="'SFMono-Regular',Consolas,monospace">'tokyo'</text>
+  <text x="476" y="200" fill="#64748b" font-size="12">r 経由の変更が a に反映 — 別名 (オブジェクトは 1 個)</text>
+
+  <!-- Rust 参照 -->
+  <text x="476" y="240" fill="#cbd5e1" font-size="13" font-family="'SFMono-Regular',Consolas,monospace">let r = &amp;a;   // &amp;T 不変参照</text>
+  <rect x="496" y="254" width="56" height="28" rx="14" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="524" y="273" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700" font-family="'SFMono-Regular',Consolas,monospace">r</text>
+  <line x1="556" y1="268" x2="630" y2="268" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="636" y="242" width="148" height="52" rx="8" fill="#082f3f" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="710" y="266" text-anchor="middle" fill="#67e8f9" font-size="14" font-weight="700" font-family="'SFMono-Regular',Consolas,monospace">a</text>
+  <text x="710" y="285" text-anchor="middle" fill="#67e8f9" font-size="12" font-family="'SFMono-Regular',Consolas,monospace">'tokyo'</text>
+  <text x="476" y="322" fill="#fb7185" font-size="12">&amp;T は読み取り専用 — 変更すると error[E0596]</text>
+  <text x="476" y="348" fill="#4ade80" font-size="13" font-family="'SFMono-Regular',Consolas,monospace">let r = &amp;mut a;   // &amp;mut T → 変更 OK</text>
+  <text x="476" y="374" fill="#94a3b8" font-size="12">borrow — move せず、呼び出し後も a は使える (ch01 対比)</text>
+
+  <!-- ===== 中央ヒント ===== -->
+  <text x="440" y="468" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">コピーはデータを複製 (2 個できる) / 参照は指し示すだけ (1 個)。Rust は clone・&amp;T・&amp;mut T と型で明示する</text>
+
+  <!-- ===== 凡例 ===== -->
+  <rect x="28" y="488" width="824" height="46" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <rect x="48" y="504" width="16" height="14" rx="3" fill="#082f3f" stroke="#22d3ee" stroke-width="2"/>
+  <text x="72" y="516" fill="#94a3b8" font-size="12">owner (所有権を持つ側)</text>
+  <rect x="230" y="504" width="16" height="14" rx="3" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="254" y="516" fill="#94a3b8" font-size="12">コピー (clone)</text>
+  <rect x="390" y="504" width="16" height="14" rx="3" fill="none" stroke="#fbbf24" stroke-width="2"/>
+  <text x="414" y="516" fill="#94a3b8" font-size="12">参照 / borrow (矢印)</text>
+  <rect x="600" y="504" width="16" height="14" rx="3" fill="none" stroke="#fb7185" stroke-width="2"/>
+  <text x="624" y="516" fill="#94a3b8" font-size="12">拒否 (&amp;T から変更 → E0596)</text>
+</svg>

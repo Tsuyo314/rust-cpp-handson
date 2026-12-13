@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="370" viewBox="0 0 880 370" font-family="'Noto Sans JP','Yu Gothic UI',Meiryo,'Segoe UI',sans-serif">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="370" fill="#020617"/>
+  <rect width="880" height="370" fill="url(#grid)"/>
+
+  <text x="40" y="46" font-size="16" fill="#e2e8f0" font-weight="bold">Rust: let t = s.clone(); — 明示的コピー</text>
+  <text x="40" y="70" font-size="11" fill="#94a3b8">新しいヒープ確保 + 中身複製。s の所有権は保持される。</text>
+
+  <!-- arrows (before boxes) -->
+  <line x1="260" y1="152" x2="426" y2="152" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="345" y="142" font-size="10" fill="#94a3b8" text-anchor="middle">所有</text>
+  <line x1="260" y1="272" x2="426" y2="272" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="345" y="262" font-size="10" fill="#34d399" text-anchor="middle">clone: 新規確保 + 複製</text>
+
+  <!-- s box -->
+  <rect x="90" y="120" width="170" height="64" rx="6" fill="#0f172a"/>
+  <rect x="90" y="120" width="170" height="64" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="175" y="148" font-size="16" fill="#e2e8f0" font-weight="bold" text-anchor="middle">s</text>
+  <text x="175" y="168" font-size="10" fill="#94a3b8" text-anchor="middle">owner（保持）</text>
+
+  <!-- t box -->
+  <rect x="90" y="240" width="170" height="64" rx="6" fill="#0f172a"/>
+  <rect x="90" y="240" width="170" height="64" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="175" y="268" font-size="16" fill="#e2e8f0" font-weight="bold" text-anchor="middle">t</text>
+  <text x="175" y="288" font-size="10" fill="#94a3b8" text-anchor="middle">owner（新しい）</text>
+
+  <!-- heap1 -->
+  <rect x="430" y="120" width="190" height="64" rx="6" fill="#0f172a"/>
+  <rect x="430" y="120" width="190" height="64" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="525" y="148" font-size="14" fill="#e2e8f0" text-anchor="middle">ヒープ</text>
+  <text x="525" y="168" font-size="11" fill="#94a3b8" text-anchor="middle" font-family="Consolas,'Yu Gothic UI',monospace">'tokyo'</text>
+
+  <!-- heap2 -->
+  <rect x="430" y="240" width="190" height="64" rx="6" fill="#0f172a"/>
+  <rect x="430" y="240" width="190" height="64" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="525" y="268" font-size="14" fill="#e2e8f0" text-anchor="middle">ヒープ</text>
+  <text x="525" y="288" font-size="10" fill="#94a3b8" text-anchor="middle" font-family="Consolas,'Yu Gothic UI',monospace">'tokyo'（新しい確保）</text>
+
+  <text x="90" y="342" font-size="12" fill="#34d399">両方とも使える — C++ のコピーと同じ動作（明示的に選んだ場合）</text>
+</svg>
